@@ -6,11 +6,13 @@ with open("sensor_log.csv", newline="", encoding="utf-8") as file:
     reader = csv.DictReader(file)
     exceeded = []
     max_temperature = None
+    max_time = None
 
     for row in reader:
         temperature = float(row["온도"])
         if max_temperature is None or temperature > max_temperature:
             max_temperature = temperature
+            max_time = row["시간"]
         if temperature > THRESHOLD:
             exceeded.append(row)
 
@@ -22,4 +24,4 @@ else:
     print("없음")
 
 print(f"초과 횟수: {len(exceeded)}회")
-print(f"최고 온도: {max_temperature}도" if max_temperature is not None else "최고 온도: 없음")
+print(f"최고 온도: {max_time} {max_temperature}도" if max_temperature is not None else "최고 온도: 없음")
